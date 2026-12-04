@@ -1,0 +1,3 @@
+MediaPipe Tasks Vision 1.2.3, dari paket npm @mediapipe/tasks-vision.
+Lisensi: Apache License 2.0 (lihat LICENSE). Hak cipta Google LLC.
+Hanya vision_bundle.mjs dan wasm/vision_wasm_internal.* yang disertakan.

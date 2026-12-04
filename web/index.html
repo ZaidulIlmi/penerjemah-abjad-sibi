@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penerjemah Abjad SIBI</title>
+  <meta name="description" content="Terjemahkan abjad Sistem Isyarat Bahasa Indonesia (SIBI) dari kamera menjadi teks. Semua proses berjalan di perangkatmu.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F5E8C'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EAa%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Aa</span>
+        <span class="brand-name">Penerjemah Abjad SIBI</span>
+      </div>
+      <div class="status" id="status" data-state="idle">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Kamera belum menyala</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="workspace">
+      <div class="stage-col">
+        <div class="stage" id="stage">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay"></canvas>
+
+          <div class="mode-banner" id="mode-banner" hidden>
+            Mode gambar &mdash; gambar <b>J</b> atau <b>Z</b> dengan ujung jempol, lalu berhenti sebentar
+          </div>
+
+          <div class="stage-empty" id="stage-empty">
+            <p class="stage-empty-title">Kamera belum menyala</p>
+            <p class="stage-empty-text">Video diproses langsung di browser ini dan tidak dikirim ke mana pun.</p>
+            <button class="btn btn-primary" id="start-btn" type="button" disabled>Memuat model&hellip;</button>
+            <p class="stage-error" id="stage-error" hidden></p>
+          </div>
+        </div>
+        <p class="caption" id="caption" aria-live="polite">&nbsp;</p>
+      </div>
+
+      <aside class="side">
+        <section class="panel detect" aria-labelledby="detect-title">
+          <h2 class="panel-title" id="detect-title">Terdeteksi</h2>
+          <div class="detect-row">
+            <div class="detect-letter" id="detect-letter" aria-live="polite">&ndash;</div>
+            <div class="detect-meta">
+              <div class="meter-label">
+                <span>Keyakinan</span><span id="conf-value">&ndash;</span>
+              </div>
+              <div class="meter"><div class="meter-fill" id="conf-bar"></div></div>
+              <div class="meter-label">
+                <span id="hold-label">Tahan isyarat</span><span></span>
+              </div>
+              <div class="meter"><div class="meter-fill meter-fill-strong" id="hold-bar"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="jz-title">
+          <h2 class="panel-title" id="jz-title">Huruf J dan Z</h2>
+          <p class="jz-state" id="jz-state">Buka telapak dengan kelima jari direnggangkan, tahan 2,5 detik.</p>
+          <div class="meter"><div class="meter-fill" id="arm-bar"></div></div>
+        </section>
+
+        <section class="panel output" aria-labelledby="text-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="text-title">Teks</h2>
+            <button class="btn-link" id="copy-btn" type="button">Salin</button>
+          </div>
+          <div class="output-text" id="output" aria-live="polite"><span class="caret"></span></div>
+          <div class="actions">
+            <button class="btn" type="button" data-action="space">Spasi</button>
+            <button class="btn" type="button" data-action="backspace">Hapus huruf</button>
+            <button class="btn" type="button" data-action="word">Hapus kata</button>
+            <button class="btn" type="button" data-action="clear">Bersihkan</button>
+          </div>
+        </section>
+
+        <details class="panel settings">
+          <summary class="panel-title">Pengaturan</summary>
+          <label class="field">
+            <span class="field-label">Kamera</span>
+            <select id="camera-select" disabled><option>Nyalakan kamera dulu</option></select>
+          </label>
+          <label class="field">
+            <span class="field-label">Keyakinan minimal <output id="threshold-out">60%</output></span>
+            <input type="range" id="threshold" min="40" max="95" step="5" value="60">
+          </label>
+          <label class="field">
+            <span class="field-label">Lama menahan isyarat <output id="hold-out">0,5 dtk</output></span>
+            <input type="range" id="hold" min="200" max="1500" step="100" value="500">
+          </label>
+        </details>
+      </aside>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <h2 class="guide-title" id="guide-title">Cara pakai</h2>
+      <div class="guide-grid">
+        <article>
+          <h3>Huruf diam</h3>
+          <ol>
+            <li>Tunjukkan satu tangan ke kamera.</li>
+            <li>Bentuk isyarat huruf dan tahan sampai bar <em>Tahan isyarat</em> penuh.</li>
+            <li>Untuk mengulang huruf yang sama, ganti isyarat atau turunkan tangan sebentar.</li>
+          </ol>
+          <p class="note">Tersedia 24 huruf: A&ndash;Y tanpa J. Tangan kanan maupun kiri bisa dipakai.</p>
+        </article>
+        <article>
+          <h3>Huruf J dan Z</h3>
+          <ol>
+            <li>Buka telapak, renggangkan kelima jari, tahan 2,5 detik.</li>
+            <li>Saat mode gambar aktif, gambar hurufnya di udara dengan ujung jempol.</li>
+            <li>Berhenti sebentar. Hurufnya dikenali dan ditambahkan.</li>
+          </ol>
+          <p class="note"><b>J</b>: turun lalu melengkung. <b>Z</b>: mendatar, serong ke bawah, mendatar &mdash; tanpa berhenti di sudut.</p>
+        </article>
+        <article>
+          <h3>Pintasan keyboard</h3>
+          <dl class="keys">
+            <dt><kbd>Spasi</kbd></dt><dd>Tambah spasi</dd>
+            <dt><kbd>Backspace</kbd></dt><dd>Hapus huruf terakhir</dd>
+            <dt><kbd>W</kbd></dt><dd>Hapus kata terakhir</dd>
+            <dt><kbd>C</kbd></dt><dd>Bersihkan semua teks</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Model dilatih dengan dataset <a href="https://data.mendeley.com/datasets/yhsgmynccf/1" target="_blank" rel="noopener">Labeled Official Indonesian Sign Language (SIBI) Alphabet</a>, Universitas Negeri Malang. Deteksi tangan: MediaPipe.</p>
+      <p id="model-info"></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

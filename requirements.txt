@@ -1,0 +1,8 @@
+# Versi yang dipakai saat model dilatih. models/sibi_classifier.joblib adalah file pickle
+# scikit-learn/numpy, jadi versi yang berbeda bisa gagal memuatnya (latih ulang kalau begitu).
+mediapipe==1.2.3
+opencv-python==5.1.0.95
+scikit-learn==1.9.1
+numpy==2.4.6
+pandas==3.1.2
+joblib==1.6.0

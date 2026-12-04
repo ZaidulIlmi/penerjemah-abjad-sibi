@@ -1,0 +1,8 @@
+# Normalisasi akhir baris; file .bat harus tetap CRLF supaya jalan di Windows
+* text=auto
+*.bat text eol=crlf
+
+# File biner
+*.task binary
+*.wasm binary
+*.joblib binary

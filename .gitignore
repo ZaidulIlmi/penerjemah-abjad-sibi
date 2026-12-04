@@ -1,0 +1,21 @@
+# Lingkungan Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Dataset gambar mentah (1,7 GB). Unduh sendiri, lihat README bagian Dataset.
+data_raw/
+
+# Data rekaman webcam pribadi dari collect_data.py
+data/landmarks_custom.csv
+
+# Model tangan MediaPipe untuk Python; diunduh otomatis saat pertama dipakai.
+# (Salinan untuk website ada di web/models/ dan tetap ikut di-commit.)
+models/hand_landmarker.task
+
+# Sistem operasi / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
